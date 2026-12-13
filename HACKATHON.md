@@ -5,30 +5,7 @@
 - Project: **JAKASII Ops**
 - Track: **Work & Productivity**
 - Entrant: individual
-- Submission deadline: **July 21, 2026 at 5:00 PM Pacific Time**
 - Repository license: **MIT**
-
-## Submission-ready repository requirements
-
-- [x] Working, installable project
-- [x] Public-repository-compatible source tree
-- [x] Relevant open-source license
-- [x] README setup and run instructions
-- [x] Synthetic sample data
-- [x] Judge-testable deterministic demo without paid services
-- [x] Codex/GPT-5.6 collaboration explanation
-- [x] Key human product and engineering decisions documented
-- [x] Pre-existing work separated from new Build Week work
-- [x] Supported platforms stated
-- [x] Automated tests and GitHub Actions workflow
-- [ ] Public YouTube demo shorter than three minutes
-- [ ] Demo audio explains what was built and how Codex/GPT-5.6 was used
-- [ ] Devpost project description completed
-- [ ] `/feedback` Codex Session ID entered in Devpost
-- [ ] Final repository URL entered in Devpost
-
-The unchecked items are submission-form or video artifacts and must not be
-fabricated inside the repository.
 
 ## One-command judge demo
 
@@ -55,25 +32,52 @@ Run the second independently shaped fixture to show the core is not hardcoded:
 jakasii-ops --data-root judge-data-modern demo --fixture modern_shop
 ```
 
-## Three-minute video outline
+## How Codex and GPT-5.6 contributed
 
-- **0:00–0:20 — Problem:** Small businesses have cameras, POS records, and
-  staff updates, but no affordable integration layer that understands how work
-  actually moves through the store.
-- **0:20–1:05 — Autonomous onboarding:** Inspect the legacy fixture, show the
-  wrong `BillQty` proposal, correct it, and show readiness turn green.
-- **1:05–2:15 — Operational proof:** Ingest synthetic unloading observation and
-  purchase record, show missing destination and receiving confirmation, and
-  route tasks to DEO and godown staff.
-- **2:15–2:40 — Trust:** Show evidence types, approval boundary, audit entries,
-  and store memory.
-- **2:40–2:58 — Codex/GPT-5.6:** Explain that Codex with GPT-5.6 turned Atlay's
-  domain model into the tested headless service and found/fixed the threaded
-  database defect.
+The product direction, store workflows, safety boundaries, and the decision to
+keep observations separate from confirmed business facts came from Atlay's
+experience operating physical retail systems. Codex with GPT-5.6 was used as a
+collaborative engineering agent during the Build Week submission period to:
 
-Use only synthetic footage/data. Do not show live staff, customers, CCTV,
-credentials, production database records, third-party music, or unlicensed
-assets.
+- turn that operational model into the canonical event, evidence, task,
+  authority, onboarding, and memory architecture;
+- implement the headless Python service, synthetic fixtures, tests, API, and
+  documentation;
+- challenge unsafe assumptions—for example, refusing to treat camera activity
+  as an exact stock transaction;
+- test two independently structured schemas and expose a plausible but wrong
+  `BillQty` purchase mapping instead of hiding it;
+- run a threaded end-to-end API test, identify a real SQLite worker-thread
+  defect, implement locking, and add a regression test.
+
+Atlay made the key product decisions: JAKASII Ops must work across stores,
+onboarding is only the beginning, all official business changes require human
+authority, existing store apps should be reused, and receiving/godown work is
+the first concrete proof. Codex accelerated implementation and verification;
+it did not replace the owner's domain judgment.
+
+The current runtime uses deterministic reasoning and optionally a local Ollama
+model. Codex/GPT-5.6 was the required Build Week development agent. An OpenAI
+runtime provider remains a deliberate extension because promotional Codex
+credits are separate from Platform API billing.
+
+## New work versus prior systems
+
+Created during OpenAI Build Week in this repository:
+
+- universal schema discovery and mapping;
+- temporary onboarding questions and correction learning;
+- readiness reports and store-owned memory;
+- the verified evidence/event/task model;
+- operational workflow rules and authority-gated actions;
+- the headless API, fixtures, tests, and documentation.
+
+Pre-existing and not claimed as Build Week work:
+
+- the pilot store's existing POS and databases;
+- the pilot store's camera collector;
+- existing staff, boss/admin, and customer applications;
+- earlier JAKASII research experiments.
 
 ## Product boundary
 

@@ -30,8 +30,8 @@ folder.
 
 ```powershell
 .\scripts\Install-JakasiiOps.ps1 `
-  -StoreId sangma_megha_mart `
-  -StoreName "Sangma Megha Mart" `
+  -StoreId your_store `
+  -StoreName "Your Store" `
   -ScanRoot C:\Users\MAIN_SERVER_USER
 ```
 
